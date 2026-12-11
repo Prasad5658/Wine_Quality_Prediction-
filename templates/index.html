@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wine Quality Prediction | Vihara Tech</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <!-- Header -->
+    <nav class="navbar">
+        <div class="brand">
+            <div class="brand-icon">W</div>
+            <div>
+                <h2>VIHARA TECH</h2>
+                <span>Machine Learning Solutions</span>
+            </div>
+        </div>
+
+        <div class="nav-tag">
+            <span class="status-dot"></span>
+            ML CLASSIFICATION PROJECT
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+            <span class="eyebrow">AI POWERED WINE ANALYSIS</span>
+
+            <h1>
+                Discover the
+                <span>Quality</span>
+                of Your Wine
+            </h1>
+
+            <p>
+                Analyze wine characteristics using Machine Learning.
+                Enter the chemical properties below and discover
+                the predicted wine quality instantly.
+            </p>
+
+            <div class="hero-features">
+                <div class="feature">
+                    <span>✦</span> Intelligent Prediction
+                </div>
+
+                <div class="feature">
+                    <span>✦</span> KNN Classification
+                </div>
+
+                <div class="feature">
+                    <span>✦</span> Instant Results
+                </div>
+            </div>
+        </div>
+
+        <div class="wine-visual">
+            <div class="wine-circle">
+                <div class="wine-glass">🍷</div>
+                <div class="circle-text">WINE QUALITY ANALYSIS</div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Prediction Section -->
+    <main class="prediction-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">PREDICTION PANEL</span>
+                <h2>Enter Wine Details</h2>
+                <p>Provide all 11 chemical properties to get your prediction.</p>
+            </div>
+
+            <div class="step-badge">01 / INPUT DETAILS</div>
+        </div>
+
+        <form action="/predict" method="POST">
+
+            <div class="form-grid">
+
+                <div class="input-group">
+                    <label>01. Fixed Acidity</label>
+                    <input type="number" step="any"
+                           name="fixed_acidity"
+                           placeholder="e.g. 7.4" required>
+                    <small>Wine's natural acidity level</small>
+                </div>
+
+                <div class="input-group">
+                    <label>02. Volatile Acidity</label>
+                    <input type="number" step="any"
+                           name="volatile_acidity"
+                           placeholder="e.g. 0.70" required>
+                    <small>Volatile acid concentration</small>
+                </div>
+
+                <div class="input-group">
+                    <label>03. Citric Acid</label>
+                    <input type="number" step="any"
+                           name="citric_acid"
+                           placeholder="e.g. 0.00" required>
+                    <small>Citric acid content</small>
+                </div>
+
+                <div class="input-group">
+                    <label>04. Residual Sugar</label>
+                    <input type="number" step="any"
+                           name="residual_sugar"
+                           placeholder="e.g. 1.9" required>
+                    <small>Remaining sugar after fermentation</small>
+                </div>
+
+                <div class="input-group">
+                    <label>05. Chlorides</label>
+                    <input type="number" step="any"
+                           name="chlorides"
+                           placeholder="e.g. 0.076" required>
+                    <small>Salt concentration in wine</small>
+                </div>
+
+                <div class="input-group">
+                    <label>06. Free Sulfur Dioxide</label>
+                    <input type="number" step="any"
+                           name="free_sulfur_dioxide"
+                           placeholder="e.g. 11" required>
+                    <small>Free SO₂ concentration</small>
+                </div>
+
+                <div class="input-group">
+                    <label>07. Total Sulfur Dioxide</label>
+                    <input type="number" step="any"
+                           name="total_sulfur_dioxide"
+                           placeholder="e.g. 34" required>
+                    <small>Total SO₂ concentration</small>
+                </div>
+
+                <div class="input-group">
+                    <label>08. Density</label>
+                    <input type="number" step="any"
+                           name="density"
+                           placeholder="e.g. 0.9978" required>
+                    <small>Wine density measurement</small>
+                </div>
+
+                <div class="input-group">
+                    <label>09. pH Level</label>
+                    <input type="number" step="any"
+                           name="ph"
+                           placeholder="e.g. 3.51" required>
+                    <small>Acidity or alkalinity level</small>
+                </div>
+
+                <div class="input-group">
+                    <label>10. Sulphates</label>
+                    <input type="number" step="any"
+                           name="sulphates"
+                           placeholder="e.g. 0.56" required>
+                    <small>Sulphate concentration</small>
+                </div>
+
+                <div class="input-group">
+                    <label>11. Alcohol</label>
+                    <input type="number" step="any"
+                           name="alcohol"
+                           placeholder="e.g. 9.4" required>
+                    <small>Alcohol percentage</small>
+                </div>
+
+            </div>
+
+            <div class="button-area">
+                <button type="submit">
+                    <span>✦</span>
+                    Predict Wine Quality
+                    <span class="arrow">→</span>
+                </button>
+            </div>
+
+        </form>
+
+        {% if prediction_text %}
+        <div class="result-card">
+            <div class="result-icon">✓</div>
+            <div>
+                <span class="result-label">PREDICTION COMPLETED</span>
+                <h2>{{ prediction_text }}</h2>
+                <p>Your wine quality prediction is ready.</p>
+            </div>
+        </div>
+        {% endif %}
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div>
+            <h3>VIHARA TECH</h3>
+            <p>Powered by Machine Learning & Data Science</p>
+        </div>
+
+        <div class="footer-right">
+            Developed by <strong>K. Prasad Kumar</strong>
+            <span>Wine Quality Classification Project</span>
+        </div>
+    </footer>
+
+</div>
+
+</body>
+</html>
